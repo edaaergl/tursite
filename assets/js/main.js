@@ -145,17 +145,19 @@
   ];
 
   var faqList = document.getElementById("faq-list");
-  faqData.forEach(function (item) {
+  faqData.forEach(function (item, i) {
+    var btnId = "faq-trigger-" + i;
+    var panelId = "faq-panel-" + i;
     var wrap = document.createElement("div");
     wrap.className = "faq-item";
     wrap.innerHTML =
-      '<button class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">' +
+      '<button id="' + btnId + '" class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false" aria-controls="' + panelId + '">' +
         '<span class="font-display font-bold text-base md:text-lg pr-4">' + item.q + '</span>' +
         '<span class="faq-chevron w-8 h-8 grid place-items-center rounded-full border border-hair">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>' +
         '</span>' +
       '</button>' +
-      '<div class="faq-panel"><p class="text-muted text-sm leading-relaxed px-6 pb-6 pr-12">' + item.a + '</p></div>';
+      '<div id="' + panelId + '" class="faq-panel" role="region" aria-labelledby="' + btnId + '"><p class="text-muted text-sm leading-relaxed px-6 pb-6 pr-12">' + item.a + '</p></div>';
     faqList.appendChild(wrap);
   });
   faqList.addEventListener("click", function (e) {
