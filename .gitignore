@@ -3,3 +3,6 @@ carevo.code-workspace
 
 # Deploy artifacts
 deploy-update.zip
+
+# Sunucu ayarlari ve guvenlik raporu (herkese acik depoya gitmesin)
+deploytmp/
