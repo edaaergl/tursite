@@ -310,3 +310,13 @@
     if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
   });
 })();
+
+/* ---- Geliştirici imzası (yalnızca F12 konsolunda görünür) ---- */
+(function () {
+  try {
+    console.log(
+      "%cBu site Eda Eroğlu tarafından tasarlandı ve geliştirildi. 👋",
+      "color:#0E7490;font:500 13px/1.5 system-ui,sans-serif;"
+    );
+  } catch (e) {}
+})();
